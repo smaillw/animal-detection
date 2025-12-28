@@ -1,0 +1,168 @@
+# 动物分类模型训练配置
+
+# 数据集配置
+dataset:
+  # 16种动物类别
+  animals:
+    - dog
+    - cat
+    - bird
+    - horse
+    - cow
+    - sheep
+    - bear
+    - lion
+    - tiger
+    - elephant
+    - giraffe
+    - zebra
+    - kangaroo
+    - panda
+    - rabbit
+    - monkey
+  
+  # 动物中文名称映射
+  animal_names:
+    dog: 狗
+    cat: 猫
+    bird: 鸟
+    horse: 马
+    cow: 牛
+    sheep: 羊
+    bear: 熊
+    lion: 狮子
+    tiger: 老虎
+    elephant: 大象
+    giraffe: 长颈鹿
+    zebra: 斑马
+    kangaroo: 袋鼠
+    panda: 熊猫
+    rabbit: 兔子
+    monkey: 猴子
+
+# 数据爬取配置
+crawling:
+  # 每类动物爬取数量
+  images_per_animal: 50
+  
+  # Pixabay API配置
+  pixabay_api_key: "25540812-faf2b76d586c1787d2dd02736"
+  
+  # 请求间隔（秒）
+  request_delay: 0.5
+  
+  # 重试次数
+  max_retries: 3
+
+# 数据预处理配置
+preprocessing:
+  # 目标每类图片数量（增强后）
+  target_per_class: 150
+  
+  # 图像尺寸
+  image_size: [640, 640]
+  
+  # 质量检查参数
+  quality_check:
+    min_size: [100, 100]
+    max_size: [2000, 2000]
+    min_file_size: 10240  # 10KB
+    blur_threshold: 100
+  
+  # 数据增强参数
+  augmentation:
+    # 增强倍数
+    factor: 3
+    
+    # 增强方法
+    methods:
+      - horizontal_flip
+      - brightness_adjust
+      - contrast_adjust
+      - rotation
+      - gaussian_blur
+      - color_jitter
+      - random_crop
+      - vertical_flip
+
+# 模型训练配置
+training:
+  # 模型配置
+  model: "model_train2/yolov8n.pt"
+  task: "detect"
+  
+  # 训练参数（优化后的配置）
+  epochs: 50  # 减少轮数避免过拟合
+  batch_size: 8  # 减小批次大小
+  image_size: 640
+  
+  # 优化器参数
+  learning_rate: 0.0001  # 降低学习率
+  patience: 10  # 更早停止
+  
+  # 硬件配置
+  workers: 2
+  device: "auto"  # auto/cpu/cuda
+  
+  # 数据集划分
+  split_ratios:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+
+# 输出配置
+output:
+  # 结果目录
+  results_dir: "model_train2/training_results"
+  
+  # 模型保存
+  save_format:
+    - pt  # PyTorch格式
+    - onnx  # ONNX格式
+    - engine  # TensorRT格式（如果支持）
+  
+  # 日志配置
+  logging:
+    level: "INFO"
+    save_tensorboard: true
+
+# 性能优化
+performance:
+  # 内存优化
+  mixed_precision: true
+  
+  # 数据加载优化
+  prefetch_factor: 2
+  
+  # 缓存配置
+  cache_images: false  # 内存充足时可设为true
+
+# 验证配置
+validation:
+  # 评估指标
+  metrics:
+    - top1_accuracy
+    - top5_accuracy
+    - precision
+    - recall
+    - f1_score
+  
+  # 验证频率
+  val_frequency: 1  # 每轮验证一次
+
+# 部署配置
+deployment:
+  # 模型导出选项
+  export:
+    simplify: true
+    dynamic: false
+    
+  # 推理配置
+  inference:
+    conf_threshold: 0.25
+    iou_threshold: 0.45
+    
+  # 硬件加速
+  hardware_acceleration:
+    tensorrt: true
+    openvino: false

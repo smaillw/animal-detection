@@ -1,0 +1,43 @@
+animal_classes:
+- dog
+- cat
+- bird
+- horse
+- cow
+- sheep
+- bear
+- lion
+- tiger
+- elephant
+- giraffe
+- zebra
+- kangaroo
+- panda
+- rabbit
+- monkey
+app:
+  api:
+    host: 0.0.0.0
+    port: 8000
+  gui:
+    fps: 60
+    window_size:
+    - 1280
+    - 720
+behavior_classes:
+- standing
+- walking
+- running
+- eating
+- sleeping
+model:
+  behavior:
+    confidence_threshold: 0.3
+    model_path: ./models/action.pt
+  detection:
+    confidence_threshold: 0.1
+    model_path: ./models/class.pt
+    nms_threshold: 0.4
+  tracking:
+    max_disappeared: 30
+    max_distance: 50

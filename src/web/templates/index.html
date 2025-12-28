@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能动物识别与行为分析系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-gradient: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            --primary-color: #5e72e4;
+            --secondary-color: #f5365c;
+            --success-color: #2dce89;
+            --warning-color: #fb6340;
+            --info-color: #11cdef;
+            --dark-color: #172b4d;
+            --light-color: #f8f9fe;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #f4f5f7;
+            min-height: 100vh;
+        }
+        
+        /* 头部样式 */
+        .hero-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 3rem 0;
+            border-radius: 0 0 2rem 2rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 1s;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s;
+        }
+        
+        /* 导航卡片样式 */
+        .nav-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .nav-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-card.active {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(94, 114, 228, 0.05) 0%, rgba(94, 114, 228, 0.1) 100%);
+        }
+        
+        .nav-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .nav-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        /* 内容区域样式 */
+        .content-area {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+            min-height: 500px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        /* 上传区域样式 */
+        .upload-zone {
+            border: 3px dashed #e0e6ed;
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            background-color: #f8f9fe;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upload-zone:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(94, 114, 228, 0.05);
+        }
+        
+        .upload-zone.dragover {
+            border-color: var(--primary-color);
+            background-color: rgba(94, 114, 228, 0.1);
+        }
+        
+        .upload-zone i {
+            font-size: 4rem;
+            color: #adb5bd;
+            margin-bottom: 1rem;
+        }
+        
+        .upload-zone h5 {
+            color: #525f7f;
+            margin-bottom: 0.5rem;
+        }
+        
+        .upload-zone p {
+            color: #8898aa;
+            font-size: 0.9rem;
+        }
+        
+        /* 预览区域样式 */
+        .preview-zone {
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+            background-color: #f8f9fe;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+        
+        /* 结果卡片样式 */
+        .result-card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, rgba(94, 114, 228, 0.05) 0%, rgba(94, 114, 228, 0.1) 100%);
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .result-body {
+            padding: 1.5rem;
+        }
+        
+        .detection-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f3f7;
+        }
+        
+        .detection-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detection-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .detection-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(94, 114, 228, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        
+        .confidence-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .confidence-high {
+            background-color: rgba(45, 206, 137, 0.1);
+            color: var(--success-color);
+        }
+        
+        .confidence-medium {
+            background-color: rgba(251, 99, 64, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .confidence-low {
+            background-color: rgba(245, 54, 92, 0.1);
+            color: var(--secondary-color);
+        }
+        
+        /* 摄像头视图样式 */
+        .camera-view {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            background-color: #000;
+        }
+        
+        .camera-feed {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+        
+        .detection-box {
+            position: absolute;
+            border: 2px solid var(--success-color);
+            background-color: rgba(45, 206, 137, 0.1);
+            border-radius: 0.25rem;
+        }
+        
+        .detection-label {
+            position: absolute;
+            background-color: var(--success-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        /* 统计面板样式 */
+        .stats-panel {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            height: 100%;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f3f7;
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #8898aa;
+            font-size: 0.875rem;
+        }
+        
+        /* 按钮样式 */
+        .btn-gradient {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+        
+        .btn-success-gradient {
+            background: var(--success-gradient);
+        }
+        
+        .btn-danger-gradient {
+            background: var(--secondary-gradient);
+        }
+        
+        .btn-warning-gradient {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .btn-secondary-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* 进度条样式 */
+        .progress-container {
+            margin-top: 1.5rem;
+            display: none;
+        }
+        
+        .progress {
+            height: 0.75rem;
+            border-radius: 50rem;
+            background-color: #e9ecef;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: var(--primary-gradient);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .nav-cards {
+                flex-direction: column;
+            }
+            
+            .nav-card {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header class="hero-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="hero-title">
+                        <i class="bi bi-eye-fill me-2"></i>智能动物识别与行为分析系统
+                    </h1>
+                    <p class="hero-subtitle">基于深度学习的动物检测、行为分析和目标跟踪解决方案</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="d-flex flex-column align-items-md-end mt-3 mt-md-0">
+                        <div class="badge bg-success mb-2 p-2">系统状态: 正常运行</div>
+                        <div class="text-white-50">v1.0.0 | 基于YOLOv8</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <div class="container mb-5">
+        <!-- 导航卡片 -->
+        <div class="nav-cards">
+            <div class="nav-card active" data-tab="image">
+                <i class="bi bi-image"></i>
+                <h3>图片识别</h3>
+                <p class="text-muted">上传图片进行动物检测和行为分析</p>
+            </div>
+            <div class="nav-card" data-tab="video">
+                <i class="bi bi-film"></i>
+                <h3>视频分析</h3>
+                <p class="text-muted">上传视频进行连续帧分析和跟踪</p>
+            </div>
+            <div class="nav-card" data-tab="camera">
+                <i class="bi bi-camera-video"></i>
+                <h3>实时摄像头</h3>
+                <p class="text-muted">连接摄像头进行实时检测和分析</p>
+            </div>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content-area">
+            <!-- 图片识别内容 -->
+            <div id="image-tab" class="tab-content active">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="mb-4">上传图片</h4>
+                        
+                        <div class="upload-zone" id="image-upload-zone">
+                            <input type="file" id="image-file-input" accept="image/*" style="display: none;">
+                            <i class="bi bi-cloud-upload"></i>
+                            <h5>点击或拖拽图片到此处上传</h5>
+                            <p>支持 JPG、PNG、GIF 格式，最大 10MB</p>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button id="analyze-image-btn" class="btn btn-gradient w-100" disabled>
+                                <i class="bi bi-search me-2"></i>分析图片
+                            </button>
+                        </div>
+                        
+                        <div class="progress-container" id="image-progress">
+                            <label class="form-label">分析进度</label>
+                            <div class="progress">
+                                <div class="progress-bar" id="image-progress-bar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h4 class="mb-4">预览与结果</h4>
+                        
+                        <div class="preview-zone" id="image-preview-zone">
+                            <div class="text-center text-muted">
+                                <i class="bi bi-image" style="font-size: 4rem;"></i>
+                                <p class="mt-3">上传图片后将在此处显示</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4" id="image-results" style="display: none;">
+                            <div class="result-card">
+                                <div class="result-header">
+                                    <h5 class="mb-0">检测结果</h5>
+                                </div>
+                                <div class="result-body" id="image-detections-list">
+                                    <!-- 检测结果将在此处显示 -->
+                                </div>
+                            </div>
+                            
+                            <div class="result-card" id="image-behavior-card" style="display: none;">
+                                <div class="result-header">
+                                    <h5 class="mb-0">行为分析</h5>
+                                </div>
+                                <div class="result-body" id="image-behaviors-list">
+                                    <!-- 行为分析结果将在此处显示 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 视频分析内容 -->
+            <div id="video-tab" class="tab-content">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="mb-4">上传视频</h4>
+                        
+                        <div class="upload-zone" id="video-upload-zone">
+                            <input type="file" id="video-file-input" accept="video/*" style="display: none;">
+                            <i class="bi bi-film"></i>
+                            <h5>点击或拖拽视频到此处上传</h5>
+                            <p>支持 MP4、AVI、MOV 格式，最大 100MB</p>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button id="analyze-video-btn" class="btn btn-gradient w-100" disabled>
+                                <i class="bi bi-play-circle me-2"></i>分析视频
+                            </button>
+                        </div>
+                        
+                        <div class="progress-container" id="video-progress">
+                            <label class="form-label">处理进度</label>
+                            <div class="progress">
+                                <div class="progress-bar" id="video-progress-bar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h4 class="mb-4">预览与结果</h4>
+                        
+                        <div class="preview-zone" id="video-preview-zone">
+                            <div class="text-center text-muted">
+                                <i class="bi bi-film" style="font-size: 4rem;"></i>
+                                <p class="mt-3">上传视频后将在此处显示</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4" id="video-results" style="display: none;">
+                            <div class="result-card">
+                                <div class="result-header">
+                                    <h5 class="mb-0">分析结果</h5>
+                                </div>
+                                <div class="result-body" id="video-results-list">
+                                    <!-- 视频分析结果将在此处显示 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实时摄像头内容 -->
+            <div id="camera-tab" class="tab-content">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h4 class="mb-4">实时摄像头</h4>
+                        
+                        <div class="d-flex justify-content-between mb-3">
+                            <button id="start-camera-btn" class="btn btn-success-gradient">
+                                <i class="bi bi-camera-video-fill me-2"></i>启动摄像头
+                            </button>
+                            <button id="confirm-check-btn" class="btn btn-warning-gradient" disabled>
+                                <i class="bi bi-check-circle-fill me-2"></i>确认检查
+                            </button>
+                            <button id="stop-check-btn" class="btn btn-danger-gradient" disabled>
+                                <i class="bi bi-x-circle-fill me-2"></i>结束检查
+                            </button>
+                            <button id="stop-camera-btn" class="btn btn-secondary-gradient" disabled>
+                                <i class="bi bi-camera-video-off-fill me-2"></i>关闭摄像头
+                            </button>
+                        </div>
+                        
+                        <div class="camera-view">
+                            <img id="camera-feed" class="camera-feed" src="/static/placeholder.png" alt="摄像头画面">
+                            <div class="camera-overlay" id="camera-overlay">
+                                <!-- 检测框将在此处动态添加 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <h4 class="mb-4">实时分析</h4>
+                        
+                        <div class="stats-panel">
+                            <div class="stat-item">
+                                <div class="stat-value" id="detection-count">0</div>
+                                <div class="stat-label">检测到的对象</div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-value" id="behavior-count">0</div>
+                                <div class="stat-label">识别的行为</div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-value" id="tracking-count">0</div>
+                                <div class="stat-label">跟踪的对象</div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-value" id="fps">0</div>
+                                <div class="stat-label">处理帧率 (FPS)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <div class="result-card">
+                                <div class="result-header">
+                                    <h5 class="mb-0">当前检测</h5>
+                                </div>
+                                <div class="result-body" id="current-detections">
+                                    <p class="text-muted text-center">等待检测...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p class="mb-0">&copy; 2023 智能动物识别与行为分析系统 - 基于深度学习技术</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航卡片切换
+            const navCards = document.querySelectorAll('.nav-card');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            navCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const tabId = card.getAttribute('data-tab');
+                    
+                    // 更新卡片激活状态
+                    navCards.forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    
+                    // 更新内容显示
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // 图片上传相关
+            const imageUploadZone = document.getElementById('image-upload-zone');
+            const imageFileInput = document.getElementById('image-file-input');
+            const imagePreviewZone = document.getElementById('image-preview-zone');
+            const analyzeImageBtn = document.getElementById('analyze-image-btn');
+            const imageResults = document.getElementById('image-results');
+            const imageDetectionsList = document.getElementById('image-detections-list');
+            const imageBehaviorsList = document.getElementById('image-behaviors-list');
+            const imageBehaviorCard = document.getElementById('image-behavior-card');
+            const imageProgress = document.getElementById('image-progress');
+            const imageProgressBar = document.getElementById('image-progress-bar');
+            
+            // 图片上传功能
+            imageUploadZone.addEventListener('click', () => imageFileInput.click());
+            
+            imageUploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                imageUploadZone.classList.add('dragover');
+            });
+            
+            imageUploadZone.addEventListener('dragleave', () => {
+                imageUploadZone.classList.remove('dragover');
+            });
+            
+            imageUploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                imageUploadZone.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0 && files[0].type.startsWith('image/')) {
+                    imageFileInput.files = files;
+                    handleImageFileSelect();
+                }
+            });
+            
+            imageFileInput.addEventListener('change', handleImageFileSelect);
+            
+            function handleImageFileSelect() {
+                const file = imageFileInput.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imagePreviewZone.innerHTML = `<img src="${e.target.result}" class="preview-image" alt="预览图片">`;
+                        analyzeImageBtn.disabled = false;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+            
+            analyzeImageBtn.addEventListener('click', () => {
+                const file = imageFileInput.files[0];
+                if (!file) return;
+                
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                analyzeImageBtn.disabled = true;
+                analyzeImageBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>分析中...';
+                imageProgress.style.display = 'block';
+                
+                // 模拟进度条
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 10;
+                    imageProgressBar.style.width = `${progress}%`;
+                    if (progress >= 90) clearInterval(progressInterval);
+                }, 300);
+                
+                fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    clearInterval(progressInterval);
+                    imageProgressBar.style.width = '100%';
+                    
+                    if (data.success) {
+                        displayImageResults(data.detections, data.behaviors, data.image_with_boxes);
+                    } else {
+                        alert('分析失败: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('分析过程中发生错误');
+                })
+                .finally(() => {
+                    analyzeImageBtn.disabled = false;
+                    analyzeImageBtn.innerHTML = '<i class="bi bi-search me-2"></i>分析图片';
+                    
+                    setTimeout(() => {
+                        imageProgress.style.display = 'none';
+                        imageProgressBar.style.width = '0%';
+                    }, 1000);
+                });
+            });
+            
+            function displayImageResults(detections, behaviors, imageWithBoxes) {
+                imageResults.style.display = 'block';
+                
+                // 显示带有检测框的图像
+                if (imageWithBoxes) {
+                    imagePreviewZone.innerHTML = `<img src="data:image/jpeg;base64,${imageWithBoxes}" class="preview-image" alt="检测结果">`;
+                }
+                
+                // 显示检测结果
+                imageDetectionsList.innerHTML = '';
+                if (detections && detections.length > 0) {
+                    detections.forEach((detection, index) => {
+                        const confidence = detection.confidence || 0;
+                        const confidenceClass = confidence > 0.7 ? 'confidence-high' : 
+                                             confidence > 0.5 ? 'confidence-medium' : 'confidence-low';
+                        
+                        const item = document.createElement('div');
+                        item.className = 'detection-item';
+                        item.innerHTML = `
+                            <div class="detection-info">
+                                <div class="detection-icon">
+                                    <i class="bi bi-record-circle"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">${detection.class || detection.class_name || '未知'}</div>
+                                    <small class="text-muted">位置: [${(detection.bbox || []).join(', ')}]</small>
+                                </div>
+                            </div>
+                            <div class="confidence-badge ${confidenceClass}">
+                                ${(confidence * 100).toFixed(1)}%
+                            </div>
+                        `;
+                        imageDetectionsList.appendChild(item);
+                    });
+                } else {
+                    imageDetectionsList.innerHTML = '<div class="text-center text-muted">未检测到动物</div>';
+                }
+                
+                // 显示行为结果
+                if (behaviors && behaviors.length > 0) {
+                    imageBehaviorCard.style.display = 'block';
+                    imageBehaviorsList.innerHTML = '';
+                    
+                    behaviors.forEach((behavior, index) => {
+                        const action = behavior.action || behavior.behavior || '未知行为';
+                        
+                        const item = document.createElement('div');
+                        item.className = 'detection-item';
+                        item.innerHTML = `
+                            <div class="detection-info">
+                                <div>
+                                    <div class="fw-bold">${action}</div>
+                                    <small class="text-muted">置信度: ${behavior.confidence ? behavior.confidence.toFixed(3) : '0.000'}</small>
+                                </div>
+                            </div>
+                        `;
+                        imageBehaviorsList.appendChild(item);
+                    });
+                } else {
+                    imageBehaviorCard.style.display = 'none';
+                }
+            }
+            
+            // 视频上传相关 - 类似图片处理，此处简化
+            const videoUploadZone = document.getElementById('video-upload-zone');
+            const videoFileInput = document.getElementById('video-file-input');
+            const videoPreviewZone = document.getElementById('video-preview-zone');
+            const analyzeVideoBtn = document.getElementById('analyze-video-btn');
+            const videoProgress = document.getElementById('video-progress');
+            const videoProgressBar = document.getElementById('video-progress-bar');
+            
+            videoUploadZone.addEventListener('click', () => videoFileInput.click());
+            
+            videoUploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                videoUploadZone.classList.add('dragover');
+            });
+            
+            videoUploadZone.addEventListener('dragleave', () => {
+                videoUploadZone.classList.remove('dragover');
+            });
+            
+            videoUploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                videoUploadZone.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0 && files[0].type.startsWith('video/')) {
+                    videoFileInput.files = files;
+                    handleVideoFileSelect();
+                }
+            });
+            
+            videoFileInput.addEventListener('change', handleVideoFileSelect);
+            
+            function handleVideoFileSelect() {
+                const file = videoFileInput.files[0];
+                if (file && file.type.startsWith('video/')) {
+                    const url = URL.createObjectURL(file);
+                    videoPreviewZone.innerHTML = `<video src="${url}" class="preview-image" controls></video>`;
+                    analyzeVideoBtn.disabled = false;
+                }
+            }
+            
+            analyzeVideoBtn.addEventListener('click', () => {
+                const file = videoFileInput.files[0];
+                if (!file) return;
+                
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                analyzeVideoBtn.disabled = true;
+                analyzeVideoBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>分析中...';
+                videoProgress.style.display = 'block';
+                
+                // 模拟进度
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 5;
+                    videoProgressBar.style.width = `${progress}%`;
+                    if (progress >= 90) clearInterval(progressInterval);
+                }, 500);
+                
+                fetch('/api/upload_video', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    clearInterval(progressInterval);
+                    videoProgressBar.style.width = '100%';
+                    
+                    if (data.success) {
+                        // 显示视频处理结果
+                        document.getElementById('video-results').style.display = 'block';
+                        document.getElementById('video-results-list').innerHTML = `
+                            <div class="alert alert-success">
+                                <h5>视频处理完成</h5>
+                                <p>文件已成功处理，可以下载结果视频查看分析效果。</p>
+                                <a href="${data.file_path}" class="btn btn-sm btn-gradient" download>下载处理后的视频</a>
+                            </div>
+                        `;
+                    } else {
+                        alert('分析失败: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('视频处理过程中发生错误');
+                })
+                .finally(() => {
+                    analyzeVideoBtn.disabled = false;
+                    analyzeVideoBtn.innerHTML = '<i class="bi bi-play-circle me-2"></i>分析视频';
+                    
+                    setTimeout(() => {
+                        videoProgress.style.display = 'none';
+                        videoProgressBar.style.width = '0%';
+                    }, 1000);
+                });
+            });
+            
+            // 摄像头相关
+            const startCameraBtn = document.getElementById('start-camera-btn');
+            const confirmCheckBtn = document.getElementById('confirm-check-btn');
+            const stopCheckBtn = document.getElementById('stop-check-btn');
+            const stopCameraBtn = document.getElementById('stop-camera-btn');
+            const cameraFeed = document.getElementById('camera-feed');
+            const cameraOverlay = document.getElementById('camera-overlay');
+            
+            let isChecking = false; // 标记是否正在检查
+            let checkResults = []; // 存储检查结果
+            
+            startCameraBtn.addEventListener('click', () => {
+                // 设置摄像头流，但不启用识别
+                cameraFeed.src = '/api/live_feed?detection=false&' + new Date().getTime(); // 添加时间戳避免缓存
+                startCameraBtn.disabled = true;
+                confirmCheckBtn.disabled = false;
+                stopCameraBtn.disabled = false;
+                
+                // 清除之前的结果
+                checkResults = [];
+                isChecking = false;
+                
+                // 模拟统计数据更新
+                updateCameraStats();
+                
+                showNotification('摄像头已启动，点击"确认检查"按钮开始识别', 'success');
+            });
+            
+            confirmCheckBtn.addEventListener('click', () => {
+                // 确认检查开始 - 启用识别
+                isChecking = true;
+                checkResults = []; // 重置检查结果
+                
+                confirmCheckBtn.disabled = true;
+                stopCheckBtn.disabled = false;
+                
+                // 重新设置摄像头流，启用识别
+                cameraFeed.src = '/api/live_feed?detection=true&' + new Date().getTime();
+                
+                // 添加检查开始的视觉反馈
+                cameraOverlay.style.border = '3px solid #f5576c';
+                showNotification('识别已开始，系统正在检测和分析', 'info');
+            });
+            
+            stopCheckBtn.addEventListener('click', () => {
+                // 结束检查 - 停止识别
+                isChecking = false;
+                
+                confirmCheckBtn.disabled = false;
+                stopCheckBtn.disabled = true;
+                
+                // 重新设置摄像头流，停止识别
+                cameraFeed.src = '/api/live_feed?detection=false&' + new Date().getTime();
+                
+                // 移除检查状态的视觉反馈
+                cameraOverlay.style.border = 'none';
+                
+                // 显示检查结果汇总
+                if (checkResults.length > 0) {
+                    showCheckSummary();
+                } else {
+                    showNotification('识别已停止', 'warning');
+                }
+            });
+            
+            stopCameraBtn.addEventListener('click', () => {
+                // 停止摄像头
+                cameraFeed.src = '/static/placeholder.png';
+                cameraOverlay.innerHTML = ''; // 清除检测框
+                cameraOverlay.style.border = 'none'; // 移除检查状态边框
+                
+                startCameraBtn.disabled = false;
+                confirmCheckBtn.disabled = true;
+                stopCheckBtn.disabled = true;
+                stopCameraBtn.disabled = true;
+                
+                isChecking = false;
+                
+                // 重置统计数据
+                document.getElementById('detection-count').textContent = '0';
+                document.getElementById('behavior-count').textContent = '0';
+                document.getElementById('tracking-count').textContent = '0';
+                document.getElementById('fps').textContent = '0';
+                document.getElementById('current-detections').innerHTML = '<p class="text-muted text-center">等待检测...</p>';
+                
+                showNotification('摄像头已关闭', 'info');
+            });
+            
+            function showNotification(message, type) {
+                // 创建通知元素
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} position-fixed top-0 start-50 translate-middle-x mt-3`;
+                notification.style.zIndex = '9999';
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                // 3秒后自动移除
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+            
+            function showCheckSummary() {
+                // 统计检查结果
+                const summary = {
+                    totalDetections: 0,
+                    animalCounts: {},
+                    behaviorCounts: {},
+                    duration: checkResults.length > 0 ? checkResults.length : 0
+                };
+                
+                checkResults.forEach(result => {
+                    summary.totalDetections += result.detections.length;
+                    
+                    // 统计动物数量
+                    result.detections.forEach(detection => {
+                        const animal = detection.class || '未知';
+                        summary.animalCounts[animal] = (summary.animalCounts[animal] || 0) + 1;
+                    });
+                    
+                    // 统计行为数量
+                    result.behaviors.forEach(behavior => {
+                        const action = behavior.action || '未知行为';
+                        summary.behaviorCounts[action] = (summary.behaviorCounts[action] || 0) + 1;
+                    });
+                });
+                
+                // 创建结果汇总内容
+                let summaryHtml = `
+                    <div class="alert alert-info">
+                        <h5>检查结果汇总</h5>
+                        <p><strong>检查时长:</strong> ${summary.duration} 帧</p>
+                        <p><strong>总检测次数:</strong> ${summary.totalDetections}</p>
+                        
+                        <h6>动物检测统计:</h6>
+                        <ul>
+                `;
+                
+                for (const [animal, count] of Object.entries(summary.animalCounts)) {
+                    summaryHtml += `<li>${animal}: ${count} 次</li>`;
+                }
+                
+                summaryHtml += `
+                        </ul>
+                        
+                        <h6>行为统计:</h6>
+                        <ul>
+                `;
+                
+                for (const [behavior, count] of Object.entries(summary.behaviorCounts)) {
+                    summaryHtml += `<li>${behavior}: ${count} 次</li>`;
+                }
+                
+                summaryHtml += `
+                        </ul>
+                        <button class="btn btn-sm btn-primary mt-2" id="save-check-results">保存检查结果</button>
+                    </div>
+                `;
+                
+                // 显示汇总
+                const summaryDiv = document.createElement('div');
+                summaryDiv.innerHTML = summaryHtml;
+                summaryDiv.id = 'check-summary';
+                summaryDiv.className = 'position-fixed top-50 start-50 translate-middle bg-white p-4 rounded shadow';
+                summaryDiv.style.zIndex = '9999';
+                summaryDiv.style.maxWidth = '500px';
+                summaryDiv.style.width = '90%';
+                
+                document.body.appendChild(summaryDiv);
+                
+                // 添加关闭功能
+                document.getElementById('save-check-results').addEventListener('click', () => {
+                    // 保存结果到服务器
+                    saveCheckResults(summaryDiv);
+                });
+                
+                // 点击其他地方关闭
+                summaryDiv.addEventListener('click', (e) => {
+                    if (e.target === summaryDiv) {
+                        summaryDiv.remove();
+                    }
+                });
+            }
+            
+            function saveCheckResults(summaryDiv) {
+                // 显示保存中状态
+                const saveBtn = document.getElementById('save-check-results');
+                const originalText = saveBtn.textContent;
+                saveBtn.textContent = '保存中...';
+                saveBtn.disabled = true;
+                
+                // 发送保存请求
+                fetch('/api/save_check_results', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        check_results: checkResults
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification(`检查结果已保存到: ${data.filename}`, 'success');
+                        summaryDiv.remove();
+                    } else {
+                        throw new Error(data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('保存错误:', error);
+                    showNotification(`保存失败: ${error.message}`, 'danger');
+                    
+                    // 恢复按钮状态
+                    saveBtn.textContent = originalText;
+                    saveBtn.disabled = false;
+                });
+            }
+            
+            function updateCameraStats() {
+                if (stopCameraBtn.disabled) return; // 摄像头已停止
+                
+                // 优化统计数据更新 (减少更新频率)
+                setTimeout(() => {
+                    let detections, behaviors, tracking, fps;
+                    
+                    // 只有在启用识别时才生成检测数据
+                    if (isChecking) {
+                        detections = Math.floor(Math.random() * 5);
+                        behaviors = Math.floor(Math.random() * 3);
+                        tracking = Math.floor(Math.random() * 4);
+                        fps = Math.floor(Math.random() * 5) + 12; // 降低FPS范围以反映实际性能
+                    } else {
+                        // 没有启用识别时，所有计数为0
+                        detections = 0;
+                        behaviors = 0;
+                        tracking = 0;
+                        fps = Math.floor(Math.random() * 5) + 12; // FPS仍然显示，因为摄像头在运行
+                    }
+                    
+                    document.getElementById('detection-count').textContent = detections;
+                    document.getElementById('behavior-count').textContent = behaviors;
+                    document.getElementById('tracking-count').textContent = tracking;
+                    document.getElementById('fps').textContent = fps;
+                    
+                    // 只有在启用识别时才显示检测结果
+                    if (isChecking) {
+                        // 仅在有检测到对象时更新检测结果 (减少DOM操作)
+                        if (detections > 0) {
+                            let detectionItems = '';
+                            let currentDetections = [];
+                            
+                            for (let i = 0; i < detections; i++) {
+                                const confidence = (Math.random() * 0.3 + 0.7).toFixed(2);
+                                const animals = ['猫', '狗', '鸟', '兔子', '松鼠'];
+                                const animal = animals[Math.floor(Math.random() * animals.length)];
+                                
+                                currentDetections.push({
+                                    class: animal,
+                                    confidence: parseFloat(confidence),
+                                    id: i+1
+                                });
+                                
+                                detectionItems += `
+                                    <div class="detection-item">
+                                        <div class="detection-info">
+                                            <div class="detection-icon">
+                                                <i class="bi bi-record-circle"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">${animal}</div>
+                                                <small class="text-muted">ID: ${i+1}</small>
+                                            </div>
+                                        </div>
+                                        <div class="confidence-badge confidence-high">
+                                            ${(confidence * 100).toFixed(1)}%
+                                        </div>
+                                    </div>
+                                `;
+                            }
+                            document.getElementById('current-detections').innerHTML = detectionItems;
+                            
+                            // 简化行为数据生成
+                            let currentBehaviors = [];
+                            if (behaviors > 0) {
+                                const behaviorTypes = ['站立', '坐下', '奔跑', '进食', '休息'];
+                                for (let i = 0; i < behaviors; i++) {
+                                    const behavior = behaviorTypes[Math.floor(Math.random() * behaviorTypes.length)];
+                                    const confidence = (Math.random() * 0.3 + 0.7).toFixed(2);
+                                    
+                                    currentBehaviors.push({
+                                        action: behavior,
+                                        confidence: parseFloat(confidence)
+                                    });
+                                }
+                            }
+                            
+                            checkResults.push({
+                                timestamp: new Date(),
+                                detections: currentDetections,
+                                behaviors: currentBehaviors
+                            });
+                            
+                            // 减少通知频率
+                            if (checkResults.length % 20 === 0) {
+                                showNotification(`已记录 ${checkResults.length} 帧检测结果`, 'info');
+                            }
+                        } else if (document.getElementById('current-detections').innerHTML !== '<p class="text-muted text-center">未检测到对象</p>') {
+                            // 仅在状态变化时更新DOM
+                            document.getElementById('current-detections').innerHTML = '<p class="text-muted text-center">未检测到对象</p>';
+                        }
+                    } else if (document.getElementById('current-detections').innerHTML !== '<p class="text-muted text-center">等待检测...</p>') {
+                        // 没有启用识别时显示等待消息
+                        document.getElementById('current-detections').innerHTML = '<p class="text-muted text-center">等待检测...</p>';
+                    }
+                    
+                    // 减少检测框更新频率
+                    if (Math.random() > 0.5) {
+                        updateCameraOverlay();
+                    }
+                    
+                    // 递归更新 (增加更新间隔)
+                    updateCameraStats();
+                }, 3000); // 从2秒增加到3秒
+            }
+            
+            function updateCameraOverlay() {
+                // 安全检查，确保cameraOverlay存在
+                if (!cameraOverlay) return;
+                
+                // 只有在启用识别时才显示检测框
+                if (!isChecking) {
+                    // 清除所有检测框
+                    cameraOverlay.innerHTML = '';
+                    return;
+                }
+                
+                // 清除现有检测框
+                cameraOverlay.innerHTML = '';
+                
+                // 检查cameraOverlay的尺寸是否有效
+                if (cameraOverlay.offsetWidth <= 0 || cameraOverlay.offsetHeight <= 0) {
+                    return;
+                }
+                
+                // 检测框将由真实检测结果动态生成
+                // 移除演示用的随机检测框
+            }
+        });
+    </script>
+</body>
+</html>

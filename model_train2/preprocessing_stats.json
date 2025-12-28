@@ -1,0 +1,40 @@
+{
+  "target_per_class": 150,
+  "total_images": 2349,
+  "animal_stats": {
+    "dog": 141,
+    "cat": 147,
+    "bird": 147,
+    "horse": 147,
+    "cow": 147,
+    "sheep": 150,
+    "bear": 144,
+    "lion": 147,
+    "tiger": 150,
+    "elephant": 150,
+    "giraffe": 144,
+    "zebra": 150,
+    "kangaroo": 141,
+    "panda": 150,
+    "rabbit": 147,
+    "monkey": 147
+  },
+  "animal_names": {
+    "dog": "狗",
+    "cat": "猫",
+    "bird": "鸟",
+    "horse": "马",
+    "cow": "牛",
+    "sheep": "羊",
+    "bear": "熊",
+    "lion": "狮子",
+    "tiger": "老虎",
+    "elephant": "大象",
+    "giraffe": "长颈鹿",
+    "zebra": "斑马",
+    "kangaroo": "袋鼠",
+    "panda": "熊猫",
+    "rabbit": "兔子",
+    "monkey": "猴子"
+  }
+}

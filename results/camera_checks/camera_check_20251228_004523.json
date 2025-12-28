@@ -1,0 +1,130 @@
+{
+  "timestamp": "20251228_004523",
+  "total_frames": 6,
+  "results": [
+    {
+      "timestamp": "2025-12-27T16:45:03.396Z",
+      "detections": [
+        {
+          "class": "猫",
+          "confidence": 0.83,
+          "id": 1
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "进食",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-27T16:45:06.404Z",
+      "detections": [
+        {
+          "class": "猫",
+          "confidence": 0.95,
+          "id": 1
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "奔跑",
+          "confidence": 0.89
+        },
+        {
+          "action": "休息",
+          "confidence": 0.99
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-27T16:45:09.404Z",
+      "detections": [
+        {
+          "class": "狗",
+          "confidence": 0.83,
+          "id": 1
+        },
+        {
+          "class": "鸟",
+          "confidence": 0.73,
+          "id": 2
+        },
+        {
+          "class": "猫",
+          "confidence": 0.72,
+          "id": 3
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "进食",
+          "confidence": 0.84
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-27T16:45:12.407Z",
+      "detections": [
+        {
+          "class": "猫",
+          "confidence": 0.92,
+          "id": 1
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "进食",
+          "confidence": 0.97
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-27T16:45:15.409Z",
+      "detections": [
+        {
+          "class": "兔子",
+          "confidence": 0.79,
+          "id": 1
+        },
+        {
+          "class": "松鼠",
+          "confidence": 0.89,
+          "id": 2
+        },
+        {
+          "class": "鸟",
+          "confidence": 0.92,
+          "id": 3
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "休息",
+          "confidence": 0.86
+        },
+        {
+          "action": "奔跑",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-27T16:45:18.423Z",
+      "detections": [
+        {
+          "class": "兔子",
+          "confidence": 0.91,
+          "id": 1
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "奔跑",
+          "confidence": 0.78
+        }
+      ]
+    }
+  ]
+}

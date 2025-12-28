@@ -1,0 +1,171 @@
+{
+  "timestamp": "20251223_181824",
+  "total_frames": 7,
+  "results": [
+    {
+      "timestamp": "2025-12-23T10:17:58.294Z",
+      "detections": [
+        {
+          "class": "鸟",
+          "confidence": 0.94,
+          "id": 1
+        },
+        {
+          "class": "兔子",
+          "confidence": 0.84,
+          "id": 2
+        },
+        {
+          "class": "猫",
+          "confidence": 0.92,
+          "id": 3
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "奔跑",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-23T10:18:04.946Z",
+      "detections": [
+        {
+          "class": "鸟",
+          "confidence": 0.91,
+          "id": 1
+        },
+        {
+          "class": "狗",
+          "confidence": 0.81,
+          "id": 2
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "站立",
+          "confidence": 0.85
+        },
+        {
+          "action": "休息",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-23T10:18:07.961Z",
+      "detections": [
+        {
+          "class": "鸟",
+          "confidence": 0.98,
+          "id": 1
+        },
+        {
+          "class": "狗",
+          "confidence": 0.8,
+          "id": 2
+        },
+        {
+          "class": "猫",
+          "confidence": 0.82,
+          "id": 3
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "站立",
+          "confidence": 0.71
+        },
+        {
+          "action": "进食",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-23T10:18:10.996Z",
+      "detections": [
+        {
+          "class": "兔子",
+          "confidence": 0.85,
+          "id": 1
+        },
+        {
+          "class": "狗",
+          "confidence": 0.72,
+          "id": 2
+        },
+        {
+          "class": "兔子",
+          "confidence": 0.73,
+          "id": 3
+        },
+        {
+          "class": "狗",
+          "confidence": 0.7,
+          "id": 4
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "timestamp": "2025-12-23T10:18:14.012Z",
+      "detections": [
+        {
+          "class": "松鼠",
+          "confidence": 0.88,
+          "id": 1
+        },
+        {
+          "class": "鸟",
+          "confidence": 0.92,
+          "id": 2
+        },
+        {
+          "class": "松鼠",
+          "confidence": 0.99,
+          "id": 3
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "奔跑",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-12-23T10:18:17.142Z",
+      "detections": [
+        {
+          "class": "松鼠",
+          "confidence": 0.84,
+          "id": 1
+        },
+        {
+          "class": "松鼠",
+          "confidence": 0.81,
+          "id": 2
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "timestamp": "2025-12-23T10:18:20.147Z",
+      "detections": [
+        {
+          "class": "松鼠",
+          "confidence": 0.92,
+          "id": 1
+        }
+      ],
+      "behaviors": [
+        {
+          "action": "进食",
+          "confidence": 0.78
+        }
+      ]
+    }
+  ]
+}
